@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block head %}
+<style>
+/* Hero Greeting Section */
+.dashboard-hero {
+    padding: 60px 0 30px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.dashboard-hero img.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    object-fit: cover;
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Hero Text */
+.dashboard-hero h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 60px;
+    margin-bottom: 10px;
+}
+.dashboard-hero p {
+    font-size: 1.1rem;
+    color: #e0e0e0;
+}
+
+/* Event Card */
+.card-event {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
+}
+
+.card-event:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.card-event h5 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.card-event p {
+    margin-bottom: 8px;
+}
+
+/* Badge for Category */
+.badge-category {
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding: 0.35em 0.65em;
+}
+
+/* Admin Buttons in Card Footer */
+.card-footer .btn {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.btn-profile {
+    margin-top: 15px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Greeting -->
+<div class="dashboard-hero">
+    <img src="{{ url_for('static', filename='uploads/' ~ (user.profile_picture if user.profile_picture else 'default_avatar.png')) }}" 
+         alt="Avatar" class="avatar">
+    <h2>Hello, {{ user.name }}!</h2>
+    <p>Here are events curated just for your interests: <strong>{{ user.interest }}</strong></p>
+    <a href="{{ url_for('profile') }}" class="btn btn-light btn-sm btn-profile">Edit Profile</a>
+</div>
+
+<div class="container mt-4">
+    {% if events %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for event in events %}
+        <div class="col">
+            <div class="card card-event h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ event.title }}</h5>
+                    <p><strong>Date:</strong> {{ event.date }}</p>
+                    <p><strong>Venue:</strong> {{ event.venue }}</p>
+                    <p><strong>Category:</strong> <span class="badge bg-info text-dark badge-category">{{ event.category }}</span></p>
+                    <p class="text-muted">{{ event.description }}</p>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                    <a href="{{ url_for('register', event_id=event.event_id) }}" class="btn btn-sm btn-primary">Register</a>
+                    {% if session.get('role') == 'admin' %}
+                    <div>
+                        <a href="{{ url_for('edit_event', event_id=event.event_id) }}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{{ url_for('delete_event', event_id=event.event_id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="text-center text-muted fw-semibold mt-4">No events found for your interest. Check All Events!</p>
+    {% endif %}
+</div>
+{% endblock %}

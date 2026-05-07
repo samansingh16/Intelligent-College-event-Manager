@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block head %}
+<style>
+/* Page Background */
+.admin-wrapper {
+    background: linear-gradient(120deg, #f5f7fa, #e9edf5);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+/* Section Styling */
+.admin-wrapper section {
+    margin-bottom: 3rem;
+}
+
+/* Table Styling */
+.table-wrapper {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.table thead {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #f8f9fa;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #e2e6ea;
+}
+
+/* Input search styling */
+input[type="search"] {
+    border-radius: 0.5rem;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Headings */
+h1, h2 {
+    color: #0d6efd;
+}
+
+/* Responsive card-like effect */
+.table-responsive {
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+  <div class="container">
+
+    <h1 class="text-center mb-5">Admin Panel</h1>
+
+    <!-- Users Section -->
+    <section>
+      <h2 class="mb-3">Users</h2>
+      <div class="mb-3">
+        <input type="search" class="form-control" id="userSearch" placeholder="Search users by name, email, or interest..." onkeyup="filterTable('userTable', this.value)">
+      </div>
+      <div class="table-responsive table-wrapper shadow-sm">
+        <table class="table table-striped table-hover" id="userTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Interest</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+            <tr>
+              <td>{{ user.id }}</td>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.interest }}</td>
+              <td>{{ user.role|capitalize }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Events Section -->
+    <section>
+      <h2 class="mb-3">Events</h2>
+      <div class="mb-3">
+        <input type="search" class="form-control" id="eventSearch" placeholder="Search events by title, venue or category..." onkeyup="filterTable('eventTable', this.value)">
+      </div>
+      <div class="table-responsive table-wrapper shadow-sm">
+        <table class="table table-striped table-hover" id="eventTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Date</th>
+              <th>Venue</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for event in events %}
+            <tr>
+              <td>{{ event.event_id }}</td>
+              <td>{{ event.title }}</td>
+              <td>{{ event.date }}</td>
+              <td>{{ event.venue }}</td>
+              <td>{{ event.category|capitalize }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Registrations Section -->
+    <section>
+      <h2 class="mb-3">Registrations</h2>
+      <div class="mb-3">
+        <input type="search" class="form-control" id="regSearch" placeholder="Search registrations by user or event..." onkeyup="filterTable('regTable', this.value)">
+      </div>
+      <div class="table-responsive table-wrapper shadow-sm">
+        <table class="table table-striped table-hover" id="regTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User Name</th>
+              <th>Email</th>
+              <th>Event Title</th>
+              <th>Event Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for reg in registrations %}
+            <tr>
+              <td>{{ reg.id }}</td>
+              <td>{{ reg.user_name }}</td>
+              <td>{{ reg.email }}</td>
+              <td>{{ reg.event_title }}</td>
+              <td>{{ reg.date }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  // Generic table filter function
+  function filterTable(tableId, query) {
+    query = query.toLowerCase();
+    const table = document.getElementById(tableId);
+    const rows = table.tBodies[0].rows;
+
+    for (let row of rows) {
+      const text = row.textContent.toLowerCase();
+      row.style.display = text.includes(query) ? "" : "none";
+    }
+  }
+</script>
+{% endblock %}

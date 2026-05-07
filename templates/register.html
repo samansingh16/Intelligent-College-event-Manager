@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Register for Event{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow p-4">
+                
+                {% if success %}
+                <div class="alert alert-success text-center">
+                    <h4 class="alert-heading">Registration Successful!</h4>
+                    <p>You have successfully registered for <strong>{{ event.title }}</strong>.</p>
+                    <hr>
+                    <div class="d-flex justify-content-center gap-3 mt-3">
+                        <a href="/my_registrations" class="btn btn-success">View My Registrations</a>
+                        <a href="/events" class="btn btn-outline-secondary">Explore More Events</a>
+                    </div>
+                </div>
+                {% else %}
+                <h2 class="mb-3 text-center text-primary">Confirm Registration</h2>
+                <div class="bg-light p-3 rounded mb-4">
+                    <h3>{{ event.title }}</h3>
+                    <p class="mb-1"><strong>Date:</strong> {{ event.date }}</p>
+                    <p class="mb-1"><strong>Venue:</strong> {{ event.venue }}</p>
+                    <p class="mb-1"><strong>Category:</strong> {{ event.category }}</p>
+                    <p class="mt-2 mb-0">{{ event.description }}</p>
+                </div>
+                
+                <form action="{{ url_for('register', event_id=event.event_id) }}" method="POST" class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg w-100">Confirm Registration</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="/events" class="btn btn-secondary">Cancel</a>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

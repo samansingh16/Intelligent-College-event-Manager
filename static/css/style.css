@@ -1,0 +1,88 @@
+/* GLOBAL */
+body {
+    transition: background 0.3s, color 0.3s;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* LIGHT MODE */
+body.light {
+    background: #f4f6f9;
+    color: #000;
+}
+
+/* DARK MODE */
+body.dark {
+    background: #121212;
+    color: #ffffff;
+}
+
+/* NAVBAR */
+.navbar {
+    transition: 0.3s;
+}
+
+/* CARDS */
+.card, .event-card {
+    border: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card:hover, .event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* DARK MODE CARDS */
+.dark .card,
+.dark .event-card {
+    background: #1e1e1e !important;
+    color: white !important;
+}
+
+/* BUTTONS */
+.btn {
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* FORM INPUTS */
+input, textarea, select {
+    border-radius: 8px !important;
+    padding: 10px;
+}
+
+/* DARK MODE INPUTS */
+.dark input,
+.dark textarea,
+.dark select {
+    background: #2a2a2a;
+    color: white;
+    border: 1px solid #444;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 60vh;
+    border-radius: 0 0 20px 20px;
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+/* SPACING */
+.container {
+    padding-top: 20px;
+}
+
+/* BADGES */
+.badge {
+    font-size: 0.8rem;
+}

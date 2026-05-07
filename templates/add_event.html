@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Add Event{% endblock %}
+
+{% block head %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.add-event-hero {
+    padding: 80px 0 40px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(102,126,234,0.8), rgba(118,75,162,0.8));
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+    margin-bottom: 40px;
+}
+
+.add-event-hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.card {
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.9);
+    border-radius: 1.2rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    padding: 40px;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+button.btn-primary-gradient {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border-radius: 0.8rem;
+}
+
+button.btn-primary-gradient:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+    box-shadow: 0 8px 20px rgba(118,75,162,0.4);
+}
+
+a.btn-outline-secondary {
+    border-radius: 0.8rem;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+a.btn-outline-secondary:hover {
+    background: #764ba2;
+    color: #fff !important;
+    border-color: #764ba2;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="add-event-hero">
+    <h1>Add a New Event</h1>
+    <p class="lead">Fill in the details below to add an event to your portal.</p>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <form action="/add_event" method="POST" novalidate>
+                    <div class="form-floating mb-4">
+                        <input type="text" class="form-control" id="title" name="title" placeholder="Event Title" required autofocus>
+                        <label for="title">Event Title</label>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input type="date" class="form-control" id="date" name="date" placeholder="Date" required>
+                        <label for="date">Event Date</label>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input type="text" class="form-control" id="venue" name="venue" placeholder="Venue" required>
+                        <label for="venue">Venue</label>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="" selected disabled>Select Category</option>
+                            <option value="Coding">Coding</option>
+                            <option value="Music">Music</option>
+                            <option value="Sports">Sports</option>
+                        </select>
+                        <label for="category">Category</label>
+                    </div>
+
+                    <div class="form-floating mb-5">
+                        <textarea class="form-control" id="description" name="description" placeholder="Description" style="height:120px;" required></textarea>
+                        <label for="description">Description</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-gradient w-100 mb-3">Add Event</button>
+                    <a href="/dashboard" class="btn btn-outline-secondary w-100">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

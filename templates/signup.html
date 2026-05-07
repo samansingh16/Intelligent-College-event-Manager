@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Signup{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+                <h2 class="mb-4 text-center">Create an Account</h2>
+                <form action="/signup" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" placeholder="student@college.edu" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Create a strong password" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Primary Interest</label>
+                        <select name="interest" class="form-select" required>
+                            <option value="">Select Interest</option>
+                            <option value="coding">Coding / Tech</option>
+                            <option value="music">Music / Arts</option>
+                            <option value="sports">Sports</option>
+                            <option value="seminar">Seminars / Talks</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 btn-lg">Create Account</button>
+                </form>
+                <p class="mt-4 text-center text-muted">Already have an account? <a href="/login" class="text-success">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
